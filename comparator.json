@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ContractingGroups",
+  "theorem_names": ["exists_contracting_self_similar_group", "isVirtuallyNilpotent_of_isContracting"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

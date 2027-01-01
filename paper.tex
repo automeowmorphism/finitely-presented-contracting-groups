@@ -1,0 +1,377 @@
+\input{preamble-article}
+\newcommand{\Fth}{\mathbb F_3}
+\title[A finitely presented contracting group]{A finitely presented contracting group that is not virtually nilpotent}
+\subjclass[2020]{Primary 20E08; Secondary 20F05, 20F16}
+\keywords{self-similar groups, contracting groups, finitely presented groups, metabelian groups, polynomial growth}
+\usepackage{newunicodechar}
+\newunicodechar{∃}{\ensuremath{\exists}}\newunicodechar{∀}{\ensuremath{\forall}}\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{¬}{\ensuremath{\neg}}\newunicodechar{•}{\ensuremath{\bullet}}\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb Z}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{≃}{\ensuremath{\simeq}}\newunicodechar{⊤}{\ensuremath{\top}}\newunicodechar{⁻}{\ensuremath{^{-}}}\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb N}}\newunicodechar{≤}{\ensuremath{\le}}
+\begin{document}
+\begin{abstract}
+We show that a faithful self-similar action of Kochloukova and Sidki (arXiv:\allowbreak 1710.04745) on the $27$-regular rooted tree is contracting. The group that acts is $\mathbb F_3[t,\frac1t,\frac1{t+1}]\rtimes\mathbb Z^2$, a known finitely presented analogue of Baumslag's metabelian group. So a finitely presented contracting group need not be virtually nilpotent. This answers part of a question of Nekrashevych, who asked in 2013 when contracting groups are finitely presented. We also show that a finitely generated contracting group is virtually nilpotent if the ranks of its free abelian and elementary abelian subgroups are bounded. Both proofs have been checked in Lean~4, the second one assuming Gromov's theorem on polynomial growth.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $X$ be a finite alphabet, and let $X^*$ be the set of finite words over $X$, seen as a rooted tree. A faithful action of a group $G$ on $X^*$ is \emph{self-similar} if for all $g\in G$ and $x\in X$ there are $y\in X$ and $h\in G$ such that $g(xw)=y\,h(w)$ for all $w\in X^*$. The element $h$ is unique. It is called the \emph{section} of $g$ at $x$ and is written $g|_x$. For a word $v=x_1\cdots x_n$ we put $g|_v=g|_{x_1}|_{x_2}\cdots|_{x_n}$. The action is \emph{contracting} if there is a finite set $N\subseteq G$ such that for every $g\in G$ the sections $g|_v$ lie in $N$ for all sufficiently long words $v$. A group with such an action is called a contracting group. Among the examples are the Grigorchuk group and the iterated monodromy groups of expanding maps \cite{Nek05}.
+
+Many familiar contracting groups are not finitely presented. Nekrashevych wrote in 2023 that ``the only known examples of faithfully acting finitely presented contracting groups are the virtually nilpotent ones'' \cite[Section~1]{Nek23}. In several lectures he raised the question whether there are others. On slides from 2007 \cite[p.~4]{Nek07} one reads, about contracting groups, ``Many are infinitely presented. (All except for some virtually nilpotent?)'' There is a similar remark on slides from 2008 \cite[p.~9]{Nek08}. Slides from 2013 \cite[p.~22]{Nek13} say:
+\begin{quote}
+When are contracting groups finitely presented? (Conjecturally, only when they are virtually nilpotent.)
+\end{quote}
+We show that a finitely presented contracting group need not be virtually nilpotent, so the expectation in parentheses does not hold in general. We do not answer the wider question which contracting groups are finitely presented.
+
+\begin{maintheorem}\label{main}
+There is a finitely presented group that is not virtually nilpotent and has a faithful, contracting, self-similar action on the tree of finite words over a finite alphabet. The action can be chosen to be self-replicating.
+\end{maintheorem}
+
+An action is \emph{self-replicating} if it is transitive on $X$ and if, for some $x\in X$, every element of $G$ is the section at $x$ of an element that fixes $x$.
+
+The group in our proof contains an infinite elementary abelian $3$-group. By the second theorem, every finitely generated contracting group that is not virtually nilpotent has free abelian or elementary abelian subgroups of arbitrarily large finite rank.
+
+\begin{maintheorem}\label{ranks}
+Let $G$ be a finitely generated group with a faithful contracting self-similar action on the tree of finite words over a finite alphabet. Suppose that there is a number $b$ such that $n\le b$ whenever $G$ has a subgroup isomorphic to $\Z^n$, or to $(\Z/p)^n$ for a prime $p$. Then $G$ is virtually nilpotent.
+\end{maintheorem}
+
+No finite presentation is assumed. We first prove, without Gromov's theorem, that $G$ has polynomial growth. Then we use Gromov's theorem \cite{Gro}.
+
+\begin{corollary}\label{cor}
+Let $G$ be a finitely generated group with a faithful contracting self-similar action over an alphabet with $d$ letters.
+\begin{enumerate}
+\item If $G$ is not virtually nilpotent, then $G$ contains $\Z^n$ for all $n$, or there is a prime $p\le d$ such that $G$ contains $(\Z/p)^n$ for all $n$.
+\item If $G$ has finite virtual cohomological dimension, then $G$ is virtually nilpotent.
+\end{enumerate}
+\end{corollary}
+
+\subsection*{The example}
+Neither the group nor its action is new. Let
+\[
+R=\Fth\bigl[t,\tfrac1t,\tfrac1{t+1}\bigr],\qquad G=R\rtimes\Z^2,
+\]
+where $(i,j)\in\Z^2$ acts on $R$ as multiplication by $t^i(t+1)^j$. This is the analogue with torsion of the finitely presented metabelian group of Baumslag \cite{Bau}. It is the group $\Gamma_3(\Fth)$ of Bartholdi, Neuhauser and Woess \cite{BNW}, who show that a Diestel--Leader graph is one of its Cayley graphs, and the group $\Gamma_3$ of Kassabov and Riley \cite{KR}, who study its Dehn function.
+
+Kochloukova and Sidki \cite[Theorem~D]{KS} constructed a family of metabelian groups with faithful self-similar actions that are transitive on the first level, by localizing an example of Dantas and Sidki \cite{DS}. The group $G$ is the member of this family with $p=3$, $d=1$ and $g=x+1$ in their notation, and we use their action. Their paper does not discuss whether the actions are contracting. What we add is that this one is, and the link to the question above. For the convenience of the reader, and because the formal proof needs them, we also give short direct proofs of the properties of $G$ that are already in the literature. We have not examined the other groups of the family.
+
+Bartholdi, Neuhauser and Woess \cite[Remark~4.9]{BNW} describe another self-similar action of $G$, on an alphabet with three letters. It is not contracting, because there all sections of an element $(f,z)$ have the same second component~$z$.
+
+\subsection*{The idea}
+The action comes from a homomorphism from a subgroup of index $27$ onto $G$. On $R$ this homomorphism is made of coefficient maps: every $f\in R$ can be written in a unique way as
+\begin{equation}\label{dec}
+f=f_0^3+t f_1^3+t^2f_2^3,
+\end{equation}
+and the homomorphism takes $f$ to $f_1-f_2$. The degree and the orders of the poles of $f_i$ are at most about a third of those of $f$. On the factor $\Z^2$ the homomorphism is division by $3$. So the size of a section is at most a third of the size of the element, up to a bounded error, and there are only finitely many elements of bounded size. This works because $\Fth$ is finite and taking cubes is additive in characteristic $3$. At the same time $G$ is far from nilpotent, and it is finitely presented, because the relation $(t+1)\cdot1=1+t$ between the two commuting units $t$ and $t+1$ makes a single commutation relation imply that all conjugates of the generator $1\in R$ commute. The group $\Fth[t,\frac1t]\rtimes\Z$, in which only $t$ is inverted, is the lamplighter group $C_3\wr\Z$, which is not finitely presented.
+
+\subsection*{Relation to other results}
+Nekrashevych proved that a finitely presented faithful contracting self-replicating group whose limit space has topological dimension $1$ is one of the iterated monodromy groups of $z^n$ and of Chebyshev polynomials, up to sign \cite[Theorem~4.7]{Nek23}. These groups are virtually abelian. So the limit space of our action does not have dimension $1$. We do not determine its dimension. The group $G$ is of type $F_2$ but not of type $F_3$ \cite[Corollary~4.5]{BNW}; see also \cite[Section~1]{KS}.
+
+Contracting groups have no free subgroups of rank~$2$ \cite[Theorem~4.2]{Nek10}. We know of no earlier result like Theorem~\ref{ranks}. We do not know whether every torsion-free finitely presented contracting group is virtually nilpotent. By Corollary~\ref{cor}, a torsion-free example that is not would have to contain $\Z^n$ for all $n$.
+
+For Lie algebras there are earlier examples of a similar kind. Futorny, Kochloukova and Sidki \cite[Theorem~D]{FKS} constructed, for every $n\ge1$, faithful contracting self-similar metabelian Lie algebras of infinite dimension that are of type $FP_n$ if the field has characteristic $0$ or greater than~$n$. Under this condition on the field, they are finitely presented for $n\ge2$.
+
+We found no earlier answer to the question of Nekrashevych. We looked through about 660 papers that Semantic Scholar lists as citing \cite{Nek23}, a list that seems to include the papers citing \cite{Nek05}. Most of them we judged by title and abstract, and we searched the text of more than $300$ by computer. We also looked at the papers listed as citing \cite{KS}, at papers on the group $G$ and on Diestel--Leader graphs, and we made several searches on arXiv and on the web. The search was not exhaustive. In particular, we did not search MathSciNet or Google Scholar.
+
+\subsection*{Origin and formalization}
+GPT-6.3 Astra found that $G$ has a contracting action, with a slightly simpler map in place of $f\mapsto f_1-f_2$, while looking for a counterexample at the request of Claude Opus 5.6. Claude Opus 5.6 then noticed that the action of Kochloukova and Sidki is contracting as well, so that no new action is needed. GPT-6.3 Astra also found the proof of Theorem~\ref{ranks}, and it wrote the formal statements of both theorems. Claude Opus 5.6 checked these statements, wrote the formal proofs, and wrote this text from them.
+
+Both theorems have been proved in Lean~4 with the library mathlib. For Theorem~\ref{main} nothing is assumed beyond the standard axioms of Lean. For Theorem~\ref{ranks} the formal proof assumes Gromov's theorem, which is not in mathlib. Section~\ref{sec:lean} gives the formal statements and lists what is said in this paper but is not part of the formal proof.
+
+\section{The group}\label{sec:group}
+
+For $z=(i,j)\in\Z^2$ let $u_z=t^i(t+1)^j\in R^\times$. The elements of $G$ are the pairs $(f,z)$ with $f\in R$ and $z\in\Z^2$, and
+\[
+(f,z)(g,w)=(f+u_zg,\;z+w).
+\]
+If $u_z=1$, then $z=0$, because $t$ and $t+1$ are coprime polynomials. We put $D=t(t+1)$, so that $R=\Fth[t][\frac1D]$. We identify $f\in R$ with $(f,0)\in G$ when no confusion can arise. In particular
+\begin{equation}\label{conj}
+(f,z)(g,0)(f,z)^{-1}=(u_zg,0).
+\end{equation}
+
+\begin{proposition}\label{pres}
+The group $G$ is finitely presented. With $a=(1,0)$, $T=(0,(1,0))$ and $U=(0,(0,1))$ it has the presentation
+\[
+\bigl\langle a,T,U\;\big|\;a^3,\ [T,U],\ [a,TaT^{-1}],\ UaU^{-1}=a\,TaT^{-1}\bigr\rangle.
+\]
+\end{proposition}
+
+\begin{proof}
+The relations hold in $G$; the last one says that $(t+1)\cdot1=1+t$. Let $P$ be the group with this presentation and $\pi\colon P\to G$ the natural map. In $P$ let $a_i=T^iaT^{-i}$ for $i\ge0$. As $T$ and $U$ commute, $Ua_iU^{-1}=a_ia_{i+1}$.
+
+We show by induction on $n$ that $a_i$ and $a_j$ commute if $|i-j|\le n$. For $n=1$ this follows from the third relation after conjugation by powers of $T$. Let the claim hold for some $n\ge1$. Conjugating $[a_0,a_n]=1$ by $U$ we see that $a_0a_1$ commutes with $a_na_{n+1}$. By assumption $a_0$ and $a_1$ commute with $a_n$, so $a_0a_1$ commutes with $a_{n+1}$. As $a_1$ commutes with $a_{n+1}$, so does $a_0$. Conjugation by powers of $T$ gives the claim for $n+1$.
+
+So the $a_i$ with $i\ge0$ commute, and they have order dividing $3$. Hence $\beta(\sum c_it^i)=\prod a_i^{c_i}$ defines a homomorphism $\beta$ from the additive group $\Fth[t]$ to $P$, and
+\[
+T\beta(F)T^{-1}=\beta(tF),\qquad U\beta(F)U^{-1}=\beta((t+1)F).
+\]
+Let $W=TU$. Then $W\beta(F)W^{-1}=\beta(DF)$, so the subgroups $W^{-n}\beta(\Fth[t])W^n$ increase with $n$. Their union $B$ is a subgroup. It is normalized by $T$ and by $U$, because $T$, $U$ and $W$ commute, $T^{-1}=W^{-1}U$ and $U^{-1}=W^{-1}T$. As $a\in B$, every element of $P$ has the form
+\[
+W^{-n}\beta(F)W^n\,T^iU^j\qquad(n\ge0,\ F\in\Fth[t],\ i,j\in\Z),
+\]
+and $\pi$ takes it to $(D^{-n}F,(i,j))$. This is trivial only if $i=j=0$ and $F=0$, so $\pi$ is injective. All elements of $G$ have the form $(D^{-n}F,(i,j))$, so $\pi$ is surjective.
+\end{proof}
+
+\begin{proposition}\label{nil}
+The group $G$ is not virtually nilpotent.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a subgroup of finite index in $G$. Then $T^m\in N$ for some $m>0$. The elements $(t^n,0)$ with $n\ge0$ cannot all lie in different cosets of $N$, so $N$ contains some $(y,0)$ with $y\ne0$. By \eqref{conj}, $[T^m,(y,0)]=((t^m-1)y,0)$, and this element is again in $N$ and is not trivial, because $R$ is a domain. Iterating, we obtain non-trivial commutators of any length in $N$. So $N$ is not nilpotent.
+\end{proof}
+
+\section{The action}\label{sec:action}
+
+Taking cubes is additive on $R$, and $\Fth[t]$ is a free module over the ring of its cubes, with basis $1,t,t^2$. As $F/D^n=D^{2n}F/(D^n)^3$, the decomposition \eqref{dec} exists and is unique for every $f\in R$. Let $C(f)=f_0$ and
+\[
+\kappa(f)=f_1-f_2=C\bigl((t^{-1}-t^{-2})f\bigr).
+\]
+The second equality holds because $f_i=C(t^{-i}f)$ for $i=1,2$. Both maps are additive, and
+\begin{equation}\label{semi}
+C(h^3f)=h\,C(f),\qquad \kappa(h^3f)=h\,\kappa(f),\qquad \kappa(t-1)=1.
+\end{equation}
+
+Evaluation at $t=1$ is a ring homomorphism $R\to\Fth$, because $D(1)=2\ne0$. We write $f(1)$ for the image of $f$, and $I=(t-1)R$ for the kernel. The subgroup $H=\{(f,z):f\in I,\ z\in3\Z^2\}$ has index $27$ in $G$, and
+\[
+\varphi\colon H\to G,\qquad \varphi(f,3z)=(\kappa(f),z),
+\]
+is a homomorphism by \eqref{semi}, since $u_{3z}=u_z^3$.
+
+This is the virtual endomorphism of \cite[Section~7]{KS} for $p=3$, $d=1$ and $g=x+1$, with $t$ for $x$. In additive notation, their map sends $t^i-1$ to $i$ for $i=1,2$ and $t^{3k}-1$ to $0$, and it satisfies $f(h^3a)=h\,f(a)$ for the units $h=u_z$. Hence it sends $t^{3k+i}-1=t^{3k}(t^i-1)+(t^{3k}-1)$ to $i\,t^k$, for $i=0,1,2$ and $k\in\Z$, and so does $\kappa$. The elements $t^n-1$ span the augmentation ideal of $\Fth[t,\frac1t]$, and every element of $I$ is of the form $u_z^3a$ with $a$ in this ideal, so the two maps agree on $I$. On $\Z^2$ their map is division by $3$ as well. In \cite{KS} groups act on the right, and conjugation by $z$ means $f\mapsto z^{-1}fz$. As $\Z^2$ is abelian, the identity on $R$ and $z\mapsto-z$ on $\Z^2$ define an isomorphism between the two versions of $G$, and it respects the two versions of $\varphi$. Their right action becomes a left action if $g$ acts as $g^{-1}$ does in theirs, and then representatives $t_i$ of right cosets become representatives $t_i^{-1}$ of left cosets. The representatives are not specified in \cite{KS}. By Remark~\ref{reps} below, the action is contracting for every choice.
+
+The alphabet is $X=\Fth\times\{0,1,2\}^2$. The elements $q_{(c,r)}=(c,r)\in G$ represent the left cosets of $H$. For $g\in G$ and $x\in X$ there is exactly one $y\in X$ with $q_y^{-1}gq_x\in H$. As usual we define the action by
+\[
+g(xw)=y\;g|_x(w),\qquad g|_x=\varphi(q_y^{-1}gq_x).
+\]
+Explicitly, let $g=(f,z)$ and $x=(c,r)$. Then $y=(c',r')$, where $r'\equiv z+r$ modulo $3$ and $c'=f(1)+u_z(1)c$, and
+\begin{equation}\label{sec}
+g|_x=\Bigl(\kappa\bigl(u_{-r'}(f+u_zc-c')\bigr),\ \tfrac13(z+r-r')\Bigr).
+\end{equation}
+If we replace the representatives $q_x$ by others, $q_xh_x$ with $h_x\in H$, then $g|_x$ is replaced by $\varphi(h_y)^{-1}\,g|_x\,\varphi(h_x)$. One checks that $(gh)|_x=g|_{h(x)}\,h|_x$. So this is an action of $G$ on $X^*$, and it is self-similar once we know that it is faithful.
+
+\begin{proposition}\label{repl}
+The action is self-replicating.
+\end{proposition}
+
+\begin{proof}
+The action on $X$ is the action on the cosets of $H$, so it is transitive. Let $x_0=(0,(0,0))$. For $h\in R$ and $z\in\Z^2$ the element $(h^3(t-1),3z)$ is in $H$, so it fixes $x_0$, and its section at $x_0$ is $(h\,\kappa(t-1),z)=(h,z)$.
+\end{proof}
+
+\begin{proposition}\label{faith}
+The action is faithful.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be the kernel and $J=\{f\in R:(f,0)\in K\}$. By \eqref{conj}, $u_zJ=J$ for all $z$. If $f\in J$, then $(f,0)$ fixes $x_0$, so $f(1)=0$, and the section $(\kappa(f),0)$ of $(f,0)$ at $x_0$ is in $K$. Hence $J\subseteq I$ and $\kappa(J)\subseteq J$.
+
+We show by induction that $J\subseteq(t-1)^nR$ for all $n\ge1$. For $n=1$ this is $J\subseteq I$. Suppose that it holds for $n$. Let $f\in J$ and $g=(t-1)f$. For $k=0,1,2$ we have
+\[
+C(t^kg)=\kappa(t^{k+2}f)\in J\subseteq(t-1)^nR .
+\]
+From \eqref{dec} for $g$ we get $C(tg)=tg_2$ and $C(t^2g)=tg_1$, and therefore
+\[
+t^2g=t^2C(g)^3+t\,C(tg)^3+C(t^2g)^3 .
+\]
+So $(t-1)^{3n}$ divides $g$, and $(t-1)^{3n-1}$ divides $f$. As $3n-1\ge n+1$, this proves the claim for $n+1$. An element of $R$ that is divisible by all powers of $t-1$ is zero, so $J=0$.
+
+Now let $g=(f,z)\in K$. The commutator of $g$ and $(1,0)$ is $(u_z-1,0)$, and it lies in $K$. So $u_z=1$, hence $z=0$, and then $f\in J=0$.
+\end{proof}
+
+\section{Contraction}\label{sec:contr}
+
+For $m\ge0$ let
+\[
+V_m=\{F/D^m:\ F\in\Fth[t],\ \deg F\le3m\}\subseteq R .
+\]
+
+\begin{lemma}\label{size}
+\begin{enumerate}
+\item The sets $V_m$ are finite additive groups. They increase with $m$, their union is $R$, and $V_mV_n\subseteq V_{m+n}$.
+\item $u_z\in V_{|z|}$, where $|(i,j)|=|i|+|j|$.
+\item $C(V_m)\subseteq V_{\lceil m/3\rceil}$ and $\kappa(V_m)\subseteq V_{\lceil(m+2)/3\rceil}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The sets increase because $F/D^m=DF/D^{m+1}$ and $\deg D=2$. If $f=F/D^n\ne0$, then $f=D^kF/D^{n+k}$ is in $V_{n+k}$ for $k=\deg F$. The rest is clear.
+
+(ii) By (i) it suffices that $t^{\pm1}$ and $(t+1)^{\pm1}$ are in $V_1$. Multiplied by $D$ they become $t^2(t+1)$, $t+1$, $t(t+1)^2$ and $t$, which have degree at most~$3$.
+
+(iii) Let $f=F/D^m\in V_m$ and $q=\lceil m/3\rceil$. Then $f=E/D^{3q}$ with $E=D^{3q-m}F$, and $\deg E\le2(3q-m)+3m\le9q$. By \eqref{semi}, $C(f)=C(E)/D^q$. The polynomial $C(E)$ is obtained from $E$ by keeping the coefficients of the powers $t^{3n}$ and replacing $t^{3n}$ by $t^n$. So its degree is at most $3q$, and $C(f)\in V_q$. Finally $\kappa(f)=C(wf)$ with $w=(t-1)/t^2=(t-1)(t+1)^2/D^2\in V_2$, and $wf\in V_{m+2}$.
+\end{proof}
+
+\begin{proposition}\label{contr}
+The action is contracting.
+\end{proposition}
+
+\begin{proof}
+Let $G_m$ be the set of all $(f,z)\in G$ with $f\in V_m$ and $|z|\le m$. By Lemma~\ref{size} these sets are finite, they increase, and their union is $G$. We claim that
+\begin{equation}\label{step}
+g\in G_m\ \Longrightarrow\ g|_x\in G_{\lceil(m+6)/3\rceil}\quad\text{for all }x\in X.
+\end{equation}
+In \eqref{sec} the element $f+u_zc-c'$ is in $V_m$, since $|z|\le m$, and $u_{-r'}$ is in $V_4$, since $|r'|\le4$. So the argument of $\kappa$ is in $V_{m+4}$ and its image is in $V_{\lceil(m+6)/3\rceil}$. For the second component, each coordinate of $r-r'$ has absolute value at most~$2$, so $\frac13|z+r-r'|\le\frac13(m+4)$. This proves \eqref{step}.
+
+If $m\ge5$, then $\lceil(m+6)/3\rceil\le m-1$, and if $m=4$, it is $4$. So for $g\in G_m$ all sections $g|_v$ at words $v$ of length at least $m$ lie in the finite set $G_4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The group $G$ is finitely presented by Proposition~\ref{pres} and not virtually nilpotent by Proposition~\ref{nil}. Its action on $X^*$ is self-similar by construction, self-replicating by Proposition~\ref{repl}, faithful by Proposition~\ref{faith} and contracting by Proposition~\ref{contr}.
+\end{proof}
+
+\begin{remark}\label{reps}
+The action is contracting for every choice of the coset representatives. By Lemma~\ref{size}, $G_mG_n\subseteq G_{m+n}$. Another choice multiplies the sections at letters by elements of a fixed finite set on both sides, so \eqref{step} holds with $6$ replaced by a larger constant, and this is enough. The kernel of the action does not depend on the choice either.
+\end{remark}
+
+\section{Bounded abelian ranks}\label{sec:ranks}
+
+In this section $G$ is a finitely generated group with a faithful contracting self-similar action on $X^*$, and $b$ is as in Theorem~\ref{ranks}. Let $d=|X|$. If $d=0$, then $G$ is trivial, so let $d\ge1$. We use the rules $(gh)|_v=g|_{h(v)}\,h|_v$ and $g|_{vw}=g|_v|_w$. For a subset $A$ of $G$ we write $A^m$ for the set of products of $m$ elements of $A$.
+
+The idea is as follows. An element $g$ of length about $2^n$ is determined by its action on a level of depth proportional to $n$ and by its sections there, which come from a fixed finite set. There are far too many vertices on that level for a useful count. But the bound on the ranks implies that a bounded number of vertices is almost enough, and this makes the number of elements of length $2^n$ at most exponential in $n$.
+
+\begin{lemma}\label{halve}
+There are a finite generating set $A=A^{-1}$ of $G$ with $1\in A$ and a number $k$ such that for all $n\ge0$, all $g\in A^{2^n}$ and all words $v$ of length $kn$ we have $g|_v\in A$.
+\end{lemma}
+
+\begin{proof}
+Let $N$ be the finite set from the definition of a contracting action and $S$ a finite generating set. Let $A$ consist of $1$ and of the elements of $N\cup S$ and their inverses. The set $A^2$ is finite, so there is $k$ such that $g|_v\in N\subseteq A$ for all $g\in A^2$ and all $v$ of length~$k$. An element of $A^{2m}$ is a product of $m$ elements of $A^2$, so by the product rule its sections at words of length $k$ lie in $A^m$. The claim follows by induction on $n$.
+\end{proof}
+
+\begin{lemma}\label{primes}
+If $G$ has an element of prime order $p$, then $p\le d$.
+\end{lemma}
+
+\begin{proof}
+Let $p>d$ and $g^p=1$. We show by induction on the length of $v$ that all such $g$ fix $v$. The order of the permutation of $X$ defined by $g$ is $1$ or $p$, and $p$ is impossible because $p>d$. So $g$ fixes every letter $x$, and $(g|_x)^p=g^p|_x=1$. By induction $g|_x$ fixes $w$, so $g$ fixes $xw$. Hence $g=1$.
+\end{proof}
+
+Let $H_l$ be the subgroup of the elements of $G$ that fix all words of length $l$. For $u\in X^l$ the map $H_l\to G$, $g\mapsto g|_u$ is a homomorphism.
+
+\begin{lemma}\label{detect}
+For every $l$ there is a set $I\subseteq X^l$ with at most $M=b(d+1)$ elements such that the only $g\in H_l$ with $g|_u=1$ for all $u\in I$ is $g=1$.
+\end{lemma}
+
+\begin{proof}
+The set $X^l$ has this property, because the action is faithful. Let $I$ be a minimal subset that has it. By minimality, for each $u\in I$ there is $a_u\ne1$ in $H_l$ such that $a_u|_w=1$ for all $w\in I$ with $w\ne u$. This remains true for the non-trivial powers of $a_u$, so we may assume that $a_u$ has infinite order or prime order. By Lemma~\ref{primes} there are at most $d+1$ possible orders.
+
+Consider the vertices $u_1,\dots,u_r\in I$ for which $a_u$ has a given order. The commutator of $a_{u_i}$ and $a_{u_j}$, for $i\ne j$, has trivial section at every $w\in I$, because one of the two factors has. So these elements commute. If $\prod a_{u_i}^{n_i}=1$, then the section of $a_{u_i}^{n_i}$ at $u_i$ is trivial, and so are its sections at the other elements of $I$. Hence $a_{u_i}^{n_i}=1$ for all $i$. So $a_{u_1},\dots,a_{u_r}$ generate a group isomorphic to $\Z^r$ or to $(\Z/p)^r$, and $r\le b$.
+\end{proof}
+
+\begin{lemma}\label{perm}
+Let $L$ be a group with a faithful action on a set with $q\ge1$ elements. Suppose that every prime $p$ that divides $|L|$ satisfies $p\le d$, and that $n\le b$ whenever $L$ has a subgroup isomorphic to $(\Z/p)^n$ for a prime $p$. Then $|L|\le q^{\,b(b+1)d}$.
+\end{lemma}
+
+\begin{proof}
+At most $d$ primes divide $|L|$, so it suffices to show that $|P|\le q^{b(b+1)}$ for every Sylow subgroup $P$ of $L$. Let $P$ be a $p$-group. An element of $P$ of order $p^e$ has a cycle of length $p^e$ on the given set, so $p^e\le q$.
+
+Let $B$ be a maximal abelian normal subgroup of $P$. Then $B$ is its own centralizer in $P$. Otherwise $C_P(B)/B$ is a non-trivial normal subgroup of the $p$-group $P/B$, so it contains a non-trivial central element $cB$ of $P/B$, and $\gen{B,c}$ is a larger abelian normal subgroup. The group $B$ is a direct product of $r$ non-trivial cyclic groups of order at most $q$, and it contains $(\Z/p)^r$. So $r\le b$ and $|B|\le q^b$. Two elements of $P$ that conjugate the $r$ generators of $B$ in the same way lie in the same coset of the centralizer $B$. So there are at most $|B|^r$ cosets, and $|P|\le|B|^{b+1}\le q^{b(b+1)}$.
+\end{proof}
+
+\begin{proposition}\label{ball}
+Let $A$ be as in Lemma~\ref{halve}. There is a constant $C$ such that $|A^{2^n}|\le C^{\,n+1}$ for all $n\ge0$.
+\end{proposition}
+
+\begin{proof}
+Let $l=k(n+1)$, and let $I\subseteq X^l$ be as in Lemma~\ref{detect}. The elements $g\in G$ with $g(u)=u$ and $g|_u=1$ for all $u\in I$ form a subgroup $L$. By the choice of $I$ we have $L\cap H_l=1$. So $L$ acts faithfully on $X^l$, which has $d^{\,l}$ elements. By Cauchy's theorem and Lemma~\ref{primes}, the primes that divide $|L|$ are at most $d$. So Lemma~\ref{perm} gives $|L|\le d^{\,lb(b+1)d}$.
+
+Let $Q$ be the set of all $g\in A^{2^{n+1}}$ that fix every $u\in I$. By Lemma~\ref{halve} their sections at the elements of $I$ lie in $A$. If $g,h\in Q$ have the same sections there, then $g^{-1}h\in L$. Hence $|Q|\le|A|^M|L|$.
+
+If two elements $g,h$ of $A^{2^n}$ agree on $I$, then $g^{-1}h\in Q$, because $A^{-1}=A$. So
+\[
+|A^{2^n}|\le(d^{\,l})^M|Q|\le|A|^M\,d^{\,k(n+1)(M+b(b+1)d)},
+\]
+and the claim holds with $C=|A|^M\,d^{\,k(M+b(b+1)d)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ranks}]
+For $m\ge1$ choose $n\ge1$ with $2^{n-1}\le m\le2^n$. By Proposition~\ref{ball}, $|A^m|\le C^{\,n+1}\le C^{\,\log_2m+2}$, and this is a polynomial bound in $m$. So $G$ has polynomial growth, and by Gromov's theorem \cite{Gro} it is virtually nilpotent.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+(i) If there is no such prime and $G$ does not contain $\Z^n$ for all $n$, then the ranks of the free abelian subgroups are bounded, and so are those of the elementary abelian $p$-subgroups for each of the finitely many primes $p\le d$. By Lemma~\ref{primes} there are no other primes to consider, and Theorem~\ref{ranks} applies.
+
+(ii) Let $\Gamma$ be a torsion-free subgroup of finite index and of cohomological dimension $n$. If $E\cong\Z^r$ is a subgroup of $G$, then $E\cap\Gamma\cong\Z^r$, so $r\le n$. A finite subgroup $E$ of $G$ meets $\Gamma$ trivially, so $|E|\le[G:\Gamma]$. So Theorem~\ref{ranks} applies again.
+\end{proof}
+
+\section{The formal proofs}\label{sec:lean}
+
+The formal statement of Theorem~\ref{main} is as follows. Here \texttt{List X} is the set of words over \texttt{X}.
+\begin{verbatim}
+theorem exists_contracting_self_similar_group :
+    ∃ X : Type, Finite X ∧
+      ∃ (G : Type) (_ : Group G) (_ : MulAction G (List X)),
+        FaithfulSMul G (List X) ∧
+        MulAction.IsSelfSimilar G X ∧
+        MulAction.IsContracting G X ∧
+        Group.IsFinitelyPresented G ∧
+        ¬ Group.IsVirtuallyNilpotent G ∧
+        MulAction.IsSelfReplicating G X
+\end{verbatim}
+Faithful actions, finite presentations and virtual nilpotence are defined in mathlib. The definitions of the other three properties are:
+\begin{verbatim}
+def IsSelfSimilar : Prop :=
+  ∀ (g : G) (x : X), ∃ h : G, ∃ y : X, ∀ w : List X,
+    g • (x :: w) = y :: (h • w)
+
+def IsSectionAt (g : G) (v : List X) (h : G) : Prop :=
+  ∀ w : List X, g • (v ++ w) = (g • v) ++ (h • w)
+
+def IsContracting : Prop :=
+  ∃ N : Set G, N.Finite ∧
+    ∀ g : G, ∃ k : ℕ, ∀ v : List X, k ≤ v.length →
+      ∃ h ∈ N, IsSectionAt g v h
+
+def IsSelfReplicating : Prop :=
+  (∀ x y : X, ∃ g : G, g • [x] = [y]) ∧
+    ∃ x : X, ∀ h : G, ∃ g ∈ MulAction.stabilizer G [x],
+      IsSectionAt g [x] h
+\end{verbatim}
+The formal proof follows Sections~\ref{sec:group} to~\ref{sec:contr}, for the same group and the same action. The theorem itself only says that a group with these properties exists. For the group and the action of this paper the properties are separate theorems, such as \texttt{ContractingGroups.isContracting} and \texttt{ContractingGroups.isFinitelyPresented}.
+
+The formal statement of Theorem~\ref{ranks} is:
+\begin{verbatim}
+theorem isVirtuallyNilpotent_of_isContracting
+    (gromov : Group.GromovTheorem.{u})
+    {G : Type u} [Group G] [Group.FG G]
+    {X : Type*} [Finite X] [MulAction G (List X)] [FaithfulSMul G (List X)]
+    (hself : MulAction.IsSelfSimilar G X)
+    (hcontr : MulAction.IsContracting G X)
+    (hranks : Group.HasBoundedAbelianRanks G) :
+    Group.IsVirtuallyNilpotent G
+\end{verbatim}
+It uses these definitions:
+\begin{verbatim}
+def HasPolynomialGrowth (G : Type*) [Group G] : Prop :=
+  ∃ S : Set G, S.Finite ∧ 1 ∈ S ∧ S⁻¹ = S ∧ Subgroup.closure S = ⊤ ∧
+    ∃ C d : ℕ, ∀ n : ℕ, (S ^ n).Finite ∧ (S ^ n).ncard ≤ C * (n + 1) ^ d
+
+def GromovTheorem : Prop :=
+  ∀ (G : Type u) [Group G] [Group.FG G],
+    HasPolynomialGrowth G → Group.IsVirtuallyNilpotent G
+
+def HasBoundedAbelianRanks (G : Type*) [Group G] : Prop :=
+  ∃ b : ℕ,
+    (∀ (H : Subgroup G) (n : ℕ),
+      Nonempty (H ≃* Multiplicative (Fin n → ℤ)) → n ≤ b) ∧
+    ∀ p : ℕ, p.Prime → ∀ (H : Subgroup G) (n : ℕ),
+      Nonempty (H ≃* Multiplicative (Fin n → ZMod p)) → n ≤ b
+\end{verbatim}
+The hypothesis \texttt{gromov} is Gromov's theorem. The formal proof follows Section~\ref{sec:ranks}. That $G$ has polynomial growth is a separate theorem, \texttt{ContractingRanks.hasPolynomialGrowth}, which does not use this hypothesis. A public Lean proof of Gromov's theorem by A.~Hill is \href{https://github.com/Aaron1011/gromov/blob/8db79f13cf211b570e3116301d91379fbc01cf3e/Gromov/FormalConjecturesCheck.lean#L152}{\texttt{FormalConjecturesCheck.gromov\_forward}}. We have read its statement, but we have not built or checked the proof, and our formal proof does not use it.
+
+The formal proof defines the action directly by \eqref{sec}, without the subgroup $H$ and the homomorphism $\varphi$, and it does not state \eqref{dec}. The polynomial at the end of Section~\ref{sec:ranks} is slightly different there. The following is not part of the formal proof: that the action is the one of \cite{KS}, the explicit presentation as a statement of its own (the formal proof uses these relations to show that $G$ is finitely presented), the consequence for the limit space, Remark~\ref{reps}, Corollary~\ref{cor}, and what is said about earlier work.
+
+\begin{thebibliography}{99}
+\bibitem{BNW} L.~Bartholdi, M.~Neuhauser and W.~Woess, \emph{Horocyclic products of trees}, J.~Eur.\ Math.\ Soc.\ \textbf{10} (2008), 771--816, \href{https://arxiv.org/abs/math/0601417}{arXiv:math/0601417}. Numbering as in the arXiv version.
+\bibitem{Bau} G.~Baumslag, \emph{A finitely presented metabelian group with a free abelian derived group of infinite rank}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{35} (1972), 61--62.
+\bibitem{DS} A.~C.~Dantas and S.~N.~Sidki, \emph{On state-closed representations of restricted wreath product of groups of type $G_{p,d}=C_p\,\mathrm{wr}\,C^d$}, J.~Algebra \textbf{500} (2018), 335--361, \href{https://arxiv.org/abs/1505.05165}{arXiv:1505.05165}.
+\bibitem{FKS} V.~Futorny, D.~H.~Kochloukova and S.~N.~Sidki, \emph{On self-similar Lie algebras and virtual endomorphisms}, Math.\ Z.\ \textbf{292} (2019), 1123--1156, \href{https://arxiv.org/abs/1801.03005}{arXiv:1801.03005}. Numbering as in the arXiv version.
+\bibitem{Gro} M.~Gromov, \emph{Groups of polynomial growth and expanding maps}, Inst.\ Hautes \'Etudes Sci.\ Publ.\ Math.\ \textbf{53} (1981), 53--73.
+\bibitem{KR} M.~Kassabov and T.~R.~Riley, \emph{The Dehn function of Baumslag's metabelian group}, Geom.\ Dedicata \textbf{158} (2012), 109--119, \href{https://arxiv.org/abs/1008.1966}{arXiv:1008.1966}.
+\bibitem{KS} D.~H.~Kochloukova and S.~N.~Sidki, \emph{Self-similar groups of type $FP_n$}, Geom.\ Dedicata \textbf{204} (2020), 241--264, \href{https://arxiv.org/abs/1710.04745}{arXiv:1710.04745}. Numbering as in the arXiv version.
+\bibitem{Nek05} V.~Nekrashevych, \emph{Self-similar groups}, Mathematical Surveys and Monographs, vol.~117, American Mathematical Society, Providence, RI, 2005.
+\bibitem{Nek07} V.~Nekrashevych, \emph{Contracting self-similar groups}, slides of a talk, CIRM, Luminy, 22 February 2007, \url{https://people.tamu.edu/~nekrash/talks/contracting.pdf}.
+\bibitem{Nek08} V.~Nekrashevych, \emph{Self-similar groups and their limit spaces}, slides of a talk, Banff, 13 October 2008, \url{https://people.tamu.edu/~nekrash/talks/banff.pdf}.
+\bibitem{Nek10} V.~Nekrashevych, \emph{Free subgroups in groups acting on rooted trees}, Groups Geom.\ Dyn.\ \textbf{4} (2010), 847--862, \href{https://arxiv.org/abs/0802.2554}{arXiv:0802.2554}.
+\bibitem{Nek13} V.~Nekrashevych, \emph{Groups associated with dynamical systems generalizing Higman-Thompson groups}, slides of a talk, Durham, 19 August 2013, \url{https://people.tamu.edu/~nekrash/talks/durham.pdf}.
+\bibitem{Nek23} V.~Nekrashevych, \emph{Self-similar groups and topological dimension}, preprint, 2023, \href{https://arxiv.org/abs/2304.11232}{arXiv:2304.11232}.
+\end{thebibliography}
+\end{document}
