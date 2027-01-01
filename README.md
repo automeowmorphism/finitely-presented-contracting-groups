@@ -1,6 +1,6 @@
 # A finitely presented contracting group that is not virtually nilpotent
 
-[Paper](paper.pdf) · [Lean statements](Challenge.lean) · [Lean proof](ContractingGroups)
+[Hexagon publication](https://hexagonmath.org/2701.00806) · [Paper](paper.pdf) · [Lean statements](Challenge.lean) · [Lean proof](ContractingGroups)
 
 > This is an experiment with AI, mostly for learning. AI wrote the statements and proofs.
 
